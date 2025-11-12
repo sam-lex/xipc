@@ -7,5 +7,4 @@ export const Colors = {
   BINDING_TITLE: '%{B#FF8605}%{F#FFFFFF}',
   BINDING_KEY: '%{F#FFC60C}',
   BINDING_NORMAL: '%{F#DD984D}',
-  oloa: '#d3730dff'
 }
