@@ -1,4 +1,5 @@
 import { Colors } from './colors';
+import { EvBindingManager, isEvBindingData } from './evBindingManager';
 import { EvDataManager, isEvSourceData } from './evDataManager';
 import { getRandomShortQuote } from './quotes';
 import { XIpc } from './xipc';
@@ -7,15 +8,13 @@ export interface EvCommand {
   command: string;
 }
 
+const evBindingManager = new EvBindingManager();
+evBindingManager.reqUpdatePolybar$
+  .subscribe(str => updatePolybar('binding', str));
+
 const evDataManager = new EvDataManager();
 evDataManager.reqUpdatePolybar$
-  .subscribe(str => {
-    // TODO: Don't log if there are higher priority stuff (E.g.: binding modes)
-    if (!!str)
-      console.log(str);
-    else
-      console.log(getQuote());
-  });
+  .subscribe(str => updatePolybar('data', str));
 
 const ipc = new XIpc();
 ipc.start();
@@ -26,6 +25,8 @@ ipc.on('data', data => {
     evDataManager.processData(data);
   else if (isEvCommand(data))
     handleEvCommand(data);
+  else if (isEvBindingData(data))
+    evBindingManager.processBinding(data)
   else {
     console.log('unhandled...');
   }
@@ -49,4 +50,19 @@ function isEvCommand(data: any): data is EvCommand {
 
 function getQuote(): string {
   return `${Colors.PURPLE}${getRandomShortQuote()}${Colors.RESET}`;
+}
+
+function updatePolybar(from: 'data' | 'binding', str?: string) {
+  if (from == 'data' && evBindingManager.isActive)
+    return;
+
+  let value = str;
+  if (from == 'binding' && !evBindingManager.isActive && str == '')
+    value = evDataManager.getLastData();
+
+  // Don't log if there are higher priority stuff (E.g.: binding modes)
+  if (!!value)
+    console.log(value);
+  else
+    console.log(getQuote());
 }
