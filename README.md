@@ -48,7 +48,7 @@ modules-left = launcher color-switch sep workspaces sep xipc
 ```
 
 ## Using as Script Progress Display
-<video src="./videos/script.mp4" width="800" autoplay loop muted></video>
+<video src="https://github.com/user-attachments/assets/69016079-b21c-4dd2-aa2f-11e0a9307552" width="800" autoplay loop muted></video>
 
 This is the data that you need to send:
 ```ts
@@ -132,7 +132,7 @@ exit 0
 ```
 
 #### i3config : Title + Description Example:
-<video src="./videos/resize.mp4" width="800" autoplay loop muted></video>
+<video src="https://github.com/user-attachments/assets/0d1288ae-a5ee-4c49-b03d-31b360dad7da" width="800" autoplay loop muted></video>
 
 ```ini
 # resize window (you can also use the mouse for that)
@@ -159,7 +159,7 @@ bindsym $mod+r exec --no-startup-id /home/light/dev/scripts/i3_binding.sh "Resiz
 ```
 
 #### i3config : Title + Options and Keys Example:
-<video src="./videos/options.mp4" width="800" autoplay loop muted></video>
+<video src="https://github.com/user-attachments/assets/01fcfc37-686f-4d47-a7b8-6b4c0617c3d8" width="800" autoplay loop muted></video>
 
 ```ini
 # Scripts Mode
